@@ -19,9 +19,12 @@
 
 # production
 /build
+<<<<<<< HEAD
 /data/*.sqlite
 /data/*.sqlite-shm
 /data/*.sqlite-wal
+=======
+>>>>>>> 771ebe290994244c103085d66f0536e78a33fe68
 
 # misc
 .DS_Store
@@ -33,8 +36,14 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+<<<<<<< HEAD
 # env files (can opt-in for committing if needed)
 .env*
+=======
+# local env files
+.env*.local
+.env
+>>>>>>> 771ebe290994244c103085d66f0536e78a33fe68
 
 # vercel
 .vercel
@@ -42,3 +51,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+<<<<<<< HEAD
+=======
+
+# cache
+.cache
+.eslintcache
+.turbo
+.swc
+>>>>>>> 771ebe290994244c103085d66f0536e78a33fe68
