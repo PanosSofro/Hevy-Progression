@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #0b0e14;
+  --foreground: #e5e7eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(99 102 241 / 16%), transparent 34rem),
+    linear-gradient(180deg, rgb(14 18 29 / 72%), transparent 32rem),
+    var(--background);
+}
+
+.app-shell-dashboard {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+}
+
+.dashboard-container {
+  width: min(100%, 1120px);
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.stage-wrapper {
+  position: relative;
+  display: flex;
+  min-height: calc(100vh - 40px);
+  flex-direction: column;
+  overflow: visible;
+  border: 1px solid rgb(148 163 184 / 10%);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgb(17 22 34 / 96%), rgb(13 17 27 / 98%));
+  box-shadow:
+    0 30px 80px rgb(0 0 0 / 34%),
+    inset 0 1px rgb(255 255 255 / 3%);
+}
+
+.app-topbar {
+  height: 62px;
+  flex-shrink: 0;
+  padding-inline: 30px;
+  background: rgb(17 22 34 / 88%);
+  border-radius: 22px 22px 0 0;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(129 140 248 / 24%);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #6366f1, #4338ca);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  box-shadow: 0 8px 22px rgb(79 70 229 / 24%);
+}
+
+.brand-name {
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.login-wrap {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(99 102 241 / 10%), transparent 20rem),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 79px,
+      rgb(148 163 184 / 2%) 80px
+    );
+}
+
+.login-card {
+  position: relative;
+  width: min(100%, 448px);
+  overflow: hidden;
+  border: 1px solid rgb(148 163 184 / 11%) !important;
+  border-radius: 24px !important;
+  background:
+    linear-gradient(180deg, rgb(21 27 43 / 98%), rgb(15 20 32 / 98%)) !important;
+  box-shadow:
+    0 32px 100px rgb(0 0 0 / 42%),
+    inset 0 1px rgb(255 255 255 / 4%) !important;
+  text-align: center;
+}
+
+.login-card::before {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  width: 64%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(129 140 248 / 80%), transparent);
+  content: "";
+}
+
+.login-card .brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+.login-card .rt-Badge {
+  border: 1px solid rgb(129 140 248 / 12%);
+}
+
+.login-card .rt-Button {
+  min-width: 190px;
+  height: 46px;
+  border: 1px solid rgb(165 180 252 / 18%);
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  box-shadow: 0 12px 30px rgb(79 70 229 / 28%);
+  font-weight: 700;
+}
+
+.dashboard-main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-hero {
+  display: none;
+}
+
+.stage-body {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  overflow: visible;
+  padding: 28px 32px 34px;
+}
+
+.hero-title {
+  max-width: 760px;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.hero-copy {
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.control-card {
+  width: min(100%, 720px);
+  margin-inline: auto;
+}
+
+.control-card {
+  margin-top: 0;
+  margin-bottom: 12px;
+  border: 1px solid rgb(148 163 184 / 9%);
+  background: rgb(18 23 36 / 92%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 10%);
+}
+
+.routine-controls {
+  margin-bottom: 12px;
+}
+
+.app-shell-dashboard .dashboard-action {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  margin-bottom: 14px;
+}
+
+.routine-panel {
+  width: min(100%, 720px);
+  flex-shrink: 0;
+  margin-inline: auto;
+  gap: 14px;
+}
+
+.dashboard-toolbar {
+  margin-bottom: 2px;
+}
+
+.routine-panel .dashboard-toolbar button {
+  flex-shrink: 0;
+}
+
+.exercise-list {
+  display: flex !important;
+  width: 100%;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 12px !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.exercise-row {
+  width: 100%;
+  flex-shrink: 0;
+  border: 1px solid rgb(148 163 184 / 10%);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(23 29 44 / 96%), rgb(18 23 36 / 96%));
+  box-shadow:
+    0 10px 26px rgb(0 0 0 / 14%),
+    inset 0 1px rgb(255 255 255 / 2%);
+}
+
+.exercise-card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.exercise-card-content > :nth-child(1) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.exercise-card-content > :nth-child(2) {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-block: 0;
+}
+
+.exercise-card-content > :nth-child(3) {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  padding-block: 2px;
+}
+
+.exercise-card-content > :nth-child(4) {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  padding: 10px 12px;
+  border-left: 2px solid #6366f1;
+  border-radius: 0 8px 8px 0;
+  background: var(--gray-3);
+  line-height: 1.55;
+}
+
+.exercise-card-content > :nth-child(5) {
+  grid-column: 2;
+  grid-row: 5;
+  justify-self: end;
+}
+
+.exercise-card-content > :nth-child(1) {
+  min-width: 0;
+}
+
+.exercise-card-content > :nth-child(3) {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.exercise-card-content .rt-Heading {
+  overflow-wrap: anywhere;
+}
+
+.exercise-card-content .rt-Button {
+  white-space: nowrap;
+}
+
+.bulk-update-list {
+  max-height: 45vh;
+  margin-top: 16px;
+  overflow-y: auto;
+}
+
+.exercise-card {
+  height: auto;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.exercise-card:hover {
+  transform: translateY(-1px);
+  border-color: rgb(129 140 248 / 60%);
+  background: linear-gradient(180deg, rgb(27 33 50 / 98%), rgb(20 26 40 / 98%));
+  box-shadow: 0 8px 22px rgb(0 0 0 / 22%);
+}
+
+.metric-value {
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.avatar-fallback {
+  background: #312e81;
+  color: #e0e7ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .app-shell-dashboard {
+    padding: 12px;
+  }
+
+  .stage-wrapper {
+    min-height: calc(100dvh - 24px);
+  }
+
+  .app-topbar {
+    padding-inline: 16px;
+  }
+
+  .stage-body {
+    padding: 16px 14px;
+  }
+
+  .exercise-card-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .exercise-card-content > :nth-child(1),
+  .exercise-card-content > :nth-child(2),
+  .exercise-card-content > :nth-child(3),
+  .exercise-card-content > :nth-child(4) {
+    grid-column: 1;
+  }
+
+  .exercise-card-content > :nth-child(1) {
+    grid-row: 1;
+  }
+
+  .exercise-card-content > :nth-child(2) {
+    grid-row: 2;
+  }
+
+  .exercise-card-content > :nth-child(3) {
+    grid-row: 3;
+  }
+
+  .exercise-card-content > :nth-child(4) {
+    grid-row: 4;
+  }
+
+  .exercise-card-content > :nth-child(5) {
+    grid-column: 1;
+    grid-row: 5;
+    justify-self: stretch;
+  }
+
+  .exercise-card-content .rt-Button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell-dashboard {
+    padding: 8px;
+  }
+
+  .stage-wrapper {
+    min-height: calc(100dvh - 16px);
+  }
+
+  .app-topbar {
+    height: 50px;
+    padding-inline: 12px;
+  }
+
+  .stage-body {
+    padding: 14px 10px;
+  }
+}
