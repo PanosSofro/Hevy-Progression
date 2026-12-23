@@ -60,3 +60,4 @@ next-env.d.ts
 .turbo
 .swc
 >>>>>>> 771ebe290994244c103085d66f0536e78a33fe68
+.neon

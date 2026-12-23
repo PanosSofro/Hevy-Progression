@@ -62,7 +62,7 @@ function parseValidSessionToken(
 export async function createSession(userId: string): Promise<void> {
   const token = randomBytes(32).toString("base64url");
   const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
-  createStoredSession(hashSessionToken(token), userId, expiresAt);
+  await createStoredSession(hashSessionToken(token), userId, expiresAt);
 
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, `${token}.${signSessionToken(token)}`, {
@@ -93,7 +93,7 @@ export async function clearSession(): Promise<void> {
     cookieStore.get(SESSION_COOKIE_NAME)?.value,
   );
   if (token) {
-    deleteStoredSession(hashSessionToken(token));
+    await deleteStoredSession(hashSessionToken(token));
   }
 
   cookieStore.set(SESSION_COOKIE_NAME, "", {

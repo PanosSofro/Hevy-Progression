@@ -191,7 +191,7 @@ export async function GET(request: Request): Promise<Response> {
 
   const accessToken = encryptToken(tokenData.accessToken);
   const refreshToken = encryptToken(tokenData.refreshToken);
-  saveUser({
+  await saveUser({
     userId,
     username,
     profilePic,

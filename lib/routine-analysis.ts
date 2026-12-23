@@ -383,7 +383,7 @@ export async function getRoutineAnalysis(
     `routines/${encodeURIComponent(routineId)}`,
   );
   const { routine: sourceRoutine } = getRoutineExercises(routineResponse);
-  const gates = getRoutineChangeGates(userId, routineId);
+  const gates = await getRoutineChangeGates(userId, routineId);
   const earliestGate =
     gates.length > 0
       ? Math.min(...gates.map((gate) => gate.changedAt))

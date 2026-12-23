@@ -131,7 +131,7 @@ export async function PATCH(
       return Response.json({ error: updatePayload.error }, { status: 422 });
     }
 
-    saveRoutineBaselineIfMissing(userId, id, source);
+    await saveRoutineBaselineIfMissing(userId, id, source);
 
     const updatedRoutine = await callHevyApi<unknown>(
       userId,
@@ -142,7 +142,7 @@ export async function PATCH(
         body: JSON.stringify(updatePayload.body),
       },
     );
-    recordRoutineChangeGates(
+    await recordRoutineChangeGates(
       userId,
       id,
       getRoutineExercisesWithChangedWeights(sourceWithWeights, result.routine),

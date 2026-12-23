@@ -12,7 +12,7 @@ export async function GET(): Promise<Response> {
     );
   }
 
-  const profile = getStoredProfile(userId);
+  const profile = await getStoredProfile(userId);
   if (!profile) {
     return Response.json(
       { error: "Unauthorized" },

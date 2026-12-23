@@ -72,7 +72,7 @@ function refreshUserToken(userId: string): Promise<string> {
   }
 
   const refreshPromise = (async () => {
-    const user = getStoredUser(userId);
+    const user = await getStoredUser(userId);
     if (!user) {
       throw new Error("No saved Hevy credentials exist for this user");
     }
@@ -135,7 +135,7 @@ function refreshUserToken(userId: string): Promise<string> {
         ? refreshed.refresh_token
         : refreshToken;
 
-    updateStoredTokens(
+    await updateStoredTokens(
       userId,
       encryptToken(refreshed.access_token),
       encryptToken(rotatedRefreshToken),
@@ -154,7 +154,7 @@ function refreshUserToken(userId: string): Promise<string> {
 }
 
 async function getAccessToken(userId: string): Promise<string> {
-  const user = getStoredUser(userId);
+  const user = await getStoredUser(userId);
   if (!user) {
     throw new Error("No saved Hevy credentials exist for this user");
   }

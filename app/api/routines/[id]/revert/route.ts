@@ -42,7 +42,7 @@ export async function GET(
   }
 
   try {
-    if (!hasRoutineBaseline(userId, id)) {
+    if (!(await hasRoutineBaseline(userId, id))) {
       const sourceResponse = await callHevyApi<unknown>(
         userId,
         `routines/${encodeURIComponent(id)}`,
@@ -65,11 +65,11 @@ export async function GET(
           { status: 502, headers: { "Cache-Control": "no-store" } },
         );
       }
-      saveRoutineBaselineIfMissing(userId, id, source);
+      await saveRoutineBaselineIfMissing(userId, id, source);
     }
 
     return Response.json(
-      { available: hasRoutineBaseline(userId, id) },
+      { available: await hasRoutineBaseline(userId, id) },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
@@ -97,7 +97,7 @@ export async function POST(
     );
   }
 
-  const baseline = getRoutineBaseline(userId, id);
+  const baseline = await getRoutineBaseline(userId, id);
   if (!baseline) {
     return Response.json(
       { error: "No saved restore point exists for this routine." },
@@ -138,7 +138,7 @@ export async function POST(
         body: JSON.stringify(updatePayload.body),
       },
     );
-    recordRoutineChangeGates(
+    await recordRoutineChangeGates(
       userId,
       id,
       getRoutineExercisesWithChangedWeights(currentRoutine, baseline),
