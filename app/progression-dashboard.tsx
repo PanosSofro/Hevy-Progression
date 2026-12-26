@@ -146,7 +146,7 @@ function actionSummary(action: RoutineChangeAction): string {
   switch (action) {
     case "progress":
     case "plateau":
-      return "+2.5% load";
+      return "increase load";
     case "deload":
       return "deload";
   }
@@ -456,7 +456,7 @@ export default function ProgressionDashboard() {
           : 0;
       const changeDescription =
         action === "progress" || action === "plateau"
-          ? `Increased ${adjustedSets} working-set load${adjustedSets === 1 ? "" : "s"} by about 2.5%.`
+          ? `Increased ${adjustedSets} working-set load${adjustedSets === 1 ? "" : "s"}.`
           : `Reduced ${adjustedSets} working-set load${adjustedSets === 1 ? "" : "s"} by about 7.5% and removed ${removedSets} set${removedSets === 1 ? "" : "s"}.`;
       const currentRoutine = routines.find(
         (routine) => routine.id === selectedRoutineId,
@@ -964,11 +964,14 @@ export default function ProgressionDashboard() {
                             <Text color="gray" mt="1" size="2">
                               After you confirm, only this routine is changed:
                               progression and plateau suggestions increase
-                              working-set loads by about 2.5% while keeping rep
-                              targets the same. A deload lowers working-set
-                              loads by about 7.5% and removes roughly one-third
-                              of working sets. Warmups and other routines are
-                              left alone.
+                              working-set loads while keeping rep targets the
+                              same. Dumbbell weights increase by 1 kg up to 10
+                              kg, then by 2.5 kg; cable weights by 2.5 kg;
+                              machine weights by 2 kg; and plate or barbell
+                              weights by 1 kg. A deload lowers working-set loads
+                              by about 7.5% and removes roughly one-third of
+                              working sets. Warmups and other routines are left
+                              alone.
                             </Text>
                           </Box>
                           <Text color="gray" size="1">
@@ -1149,7 +1152,7 @@ export default function ProgressionDashboard() {
                                   Update routine ·{" "}
                                   {exercise.status === "deload"
                                     ? "deload"
-                                    : "+2.5% load"}
+                                    : "increase load"}
                                 </>
                               )}
                             </Button>
@@ -1206,9 +1209,9 @@ export default function ProgressionDashboard() {
                 : pendingRoutineChange &&
                   `This will directly update ${pendingRoutineChange.exerciseName} in "${routines.find((routine) => routine.id === selectedRoutineId)?.title ?? "your selected routine"}" in Hevy. ${
                     pendingRoutineChange.action === "progress"
-                      ? "Working-set loads will increase by about 2.5%."
+                      ? "Working-set loads will increase. Dumbbells increase by 1 kg up to 10 kg, then by 2.5 kg; cables by 2.5 kg; machines by 2 kg; and plate or barbell exercises by 1 kg."
                       : pendingRoutineChange.action === "plateau"
-                        ? "Working-set loads will increase by about 2.5%; rep targets will stay the same."
+                        ? "Working-set loads will increase while rep targets stay the same. Dumbbells increase by 1 kg up to 10 kg, then by 2.5 kg; cables by 2.5 kg; machines by 2 kg; and plate or barbell exercises by 1 kg."
                         : "Working-set loads will decrease by about 7.5%, and about one-third of working sets will be removed."
                   } This does not create a copy.${hasSelectedRoutineBaseline ? "" : " The current routine will be saved as the restore point before this change; earlier edits remain part of that snapshot."}`}
           </AlertDialog.Description>

@@ -49,6 +49,51 @@ function adjustedWeight(weight: number, factor: number): number {
   return Math.round(weight * factor * 10) / 10;
 }
 
+function nextDumbbellWeight(weight: number): number {
+  if (weight < 10) {
+    return Math.min(10, Math.floor(weight) + 1);
+  }
+
+  return 10 + (Math.floor((weight - 10) / 2.5) + 1) * 2.5;
+}
+
+function getExerciseEquipmentText(exercise: Record<string, unknown>): string {
+  const values = [exercise, exercise.exercise_template].flatMap((source) => {
+    if (!isRecord(source)) {
+      return [];
+    }
+    return ["equipment", "equipment_type", "equipment_category"]
+      .flatMap((key) => {
+        const value = source[key];
+        return typeof value === "string"
+          ? [value]
+          : Array.isArray(value)
+            ? value.filter((item): item is string => typeof item === "string")
+            : [];
+      });
+  });
+  return [getExerciseName(exercise) ?? "", ...values].join(" ").toLowerCase();
+}
+
+function getEquipmentWeightIncrease(
+  exercise: Record<string, unknown>,
+): number | null {
+  const equipment = getExerciseEquipmentText(exercise);
+  if (/dumbbell|\bdb\b/.test(equipment)) {
+    return null;
+  }
+  if (/cable/.test(equipment)) {
+    return 2.5;
+  }
+  if (/plate|barbell/.test(equipment)) {
+    return 1;
+  }
+  if (/machine|smith/.test(equipment)) {
+    return 2;
+  }
+  return null;
+}
+
 function getRoutineWorkingWeightsByExercise(
   routine: Record<string, unknown>,
 ): Map<string, number[]> {
@@ -275,6 +320,15 @@ export function applyRoutineChange(
 
   let adjustedSets = 0;
   let removedSets = 0;
+  const matchedExercise = matchingExercises[0];
+  const equipmentIncrease =
+    action !== "deload" && isRecord(matchedExercise)
+      ? getEquipmentWeightIncrease(matchedExercise)
+      : null;
+  const useDumbbellIncrements =
+    action !== "deload" &&
+    isRecord(matchedExercise) &&
+    /dumbbell|\bdb\b/.test(getExerciseEquipmentText(matchedExercise));
   const updatedExercises = source.exercises.map((exercise) => {
     if (
       !isRecord(exercise) ||
@@ -311,10 +365,14 @@ export function applyRoutineChange(
       if (weight === null) {
         return [set];
       }
-      const nextWeight = adjustedWeight(
-        weight,
-        action === "deload" ? 0.925 : 1.025,
-      );
+      const nextWeight =
+        action === "deload"
+          ? adjustedWeight(weight, 0.925)
+          : useDumbbellIncrements
+            ? nextDumbbellWeight(weight)
+            : equipmentIncrease !== null
+              ? Math.round((weight + equipmentIncrease) * 10) / 10
+            : adjustedWeight(weight, 1.025);
       if (nextWeight === weight) {
         return [set];
       }
@@ -332,7 +390,6 @@ export function applyRoutineChange(
     };
   }
 
-  const matchedExercise = matchingExercises[0];
   return {
     ok: true,
     routine: { ...source, exercises: updatedExercises },
