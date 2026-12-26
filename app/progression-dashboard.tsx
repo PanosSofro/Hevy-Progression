@@ -966,7 +966,7 @@ export default function ProgressionDashboard() {
                               progression and plateau suggestions increase
                               working-set loads while keeping rep targets the
                               same. Dumbbell weights increase by 1 kg up to 10
-                              kg, then by 2.5 kg; cable weights by 2.5 kg;
+                              kg, then by 2.5 kg; cable weights by 2 kg;
                               machine weights by 2 kg; and plate or barbell
                               weights by 1 kg. A deload lowers working-set loads
                               by about 7.5% and removes roughly one-third of
@@ -1209,9 +1209,9 @@ export default function ProgressionDashboard() {
                 : pendingRoutineChange &&
                   `This will directly update ${pendingRoutineChange.exerciseName} in "${routines.find((routine) => routine.id === selectedRoutineId)?.title ?? "your selected routine"}" in Hevy. ${
                     pendingRoutineChange.action === "progress"
-                      ? "Working-set loads will increase. Dumbbells increase by 1 kg up to 10 kg, then by 2.5 kg; cables by 2.5 kg; machines by 2 kg; and plate or barbell exercises by 1 kg."
+                      ? "Working-set loads will increase. Dumbbells increase by 1 kg up to 10 kg, then by 2.5 kg; cables by 2 kg; machines by 2 kg; and plate or barbell exercises by 1 kg."
                       : pendingRoutineChange.action === "plateau"
-                        ? "Working-set loads will increase while rep targets stay the same. Dumbbells increase by 1 kg up to 10 kg, then by 2.5 kg; cables by 2.5 kg; machines by 2 kg; and plate or barbell exercises by 1 kg."
+                        ? "Working-set loads will increase while rep targets stay the same. Dumbbells increase by 1 kg up to 10 kg, then by 2.5 kg; cables by 2 kg; machines by 2 kg; and plate or barbell exercises by 1 kg."
                         : "Working-set loads will decrease by about 7.5%, and about one-third of working sets will be removed."
                   } This does not create a copy.${hasSelectedRoutineBaseline ? "" : " The current routine will be saved as the restore point before this change; earlier edits remain part of that snapshot."}`}
           </AlertDialog.Description>

@@ -83,7 +83,7 @@ function getEquipmentWeightIncrease(
     return null;
   }
   if (/cable/.test(equipment)) {
-    return 2.5;
+    return 2;
   }
   if (/plate|barbell/.test(equipment)) {
     return 1;
