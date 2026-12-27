@@ -59,9 +59,25 @@ textarea {
 }
 
 .app-topbar {
+  position: relative;
   min-height: 38px;
   padding: 0;
   color: var(--text);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  background: var(--text);
+  color: var(--canvas);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 .brand-name {
@@ -205,6 +221,7 @@ textarea {
 
 .signal-heading .rt-Heading {
   max-width: 11ch;
+  margin: 0;
   color: var(--text);
   font-size: clamp(56px, 9vw, 118px) !important;
   letter-spacing: -0.07em;
@@ -289,6 +306,7 @@ textarea {
 }
 
 .dashboard-toolbar .rt-Heading {
+  margin: 0;
   color: var(--text);
   font-size: clamp(31px, 4vw, 48px) !important;
   font-weight: 400 !important;
@@ -378,6 +396,7 @@ textarea {
 }
 
 .exercise-card-content .rt-Heading {
+  margin: 0;
   max-width: 25ch;
   overflow-wrap: anywhere;
   color: var(--text);
@@ -469,6 +488,10 @@ textarea {
   overflow-y: auto;
 }
 
+.bulk-actions {
+  margin-top: 20px;
+}
+
 .bulk-update-list .rt-Badge {
   border: 0;
   border-radius: 0;
@@ -543,6 +566,12 @@ textarea {
   color: var(--canvas);
   font-size: 19px;
   font-weight: 700;
+}
+
+.app-shell .login-card .rt-Button:hover:not(:disabled) {
+  border: 0;
+  background: #ffffff;
+  color: var(--canvas);
 }
 
 .rt-DialogOverlay,

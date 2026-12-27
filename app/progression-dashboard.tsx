@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   AlertDialog,
   Avatar,
@@ -211,17 +212,6 @@ const statusLabels: Record<ExerciseSuggestion["status"], string> = {
   insufficient_data: "Not enough data",
 };
 
-const statusColors = {
-  progressing: "teal",
-  plateau: "amber",
-  deload: "red",
-  awaiting_new_weight: "gray",
-  insufficient_data: "gray",
-} as const satisfies Record<
-  ExerciseSuggestion["status"],
-  "teal" | "amber" | "red" | "gray"
->;
-
 const exerciseStatusOrder: Record<ExerciseSuggestion["status"], number> = {
   progressing: 0,
   plateau: 1,
@@ -231,6 +221,7 @@ const exerciseStatusOrder: Record<ExerciseSuggestion["status"], number> = {
 };
 
 export default function ProgressionDashboard() {
+  const reduceMotion = useReducedMotion();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [routines, setRoutines] = useState<Routine[]>([]);
   const [selectedRoutineId, setSelectedRoutineId] = useState("");
@@ -708,6 +699,9 @@ export default function ProgressionDashboard() {
     <Box className="app-shell app-shell-dashboard">
       <Container className="dashboard-container stage-wrapper" size="4">
         <Flex align="center" className="app-topbar" justify="between">
+          <a className="skip-link" href="#dashboard-main">
+            Skip to main content
+          </a>
           <Text className="brand-name" as="div" size="2" weight="bold">
             Hevy progression
           </Text>
@@ -740,7 +734,7 @@ export default function ProgressionDashboard() {
         <Separator className="topbar-separator" size="4" />
 
         <Box asChild className="dashboard-main stage-body">
-          <main>
+          <main id="dashboard-main">
             <Flex className="dashboard-hero" direction="column" gap="2">
               <Text className="hero-kicker">Routine</Text>
               <Text className="routine-name">
@@ -849,11 +843,18 @@ export default function ProgressionDashboard() {
               </Grid>
             </Box>
 
-            {visibleAnalysis && (
-              <section
-                aria-labelledby="training-signal-title"
-                className="training-signal"
-              >
+            <AnimatePresence initial={false} mode="wait">
+              {visibleAnalysis && (
+                <motion.section
+                  key={`${visibleAnalysis.routine.id}:${visibleAnalysis.weeks}`}
+                  aria-labelledby="training-signal-title"
+                  aria-busy={analysisLoading}
+                  className="training-signal"
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
+                >
                 <Flex
                   align="end"
                   className="signal-heading"
@@ -862,7 +863,7 @@ export default function ProgressionDashboard() {
                   gap="3"
                 >
                   <Box>
-                    <Heading id="training-signal-title" size="5">
+                    <Heading as="h1" id="training-signal-title" size="8">
                       Strength signal
                     </Heading>
                     <Text color="gray" mt="1" size="2">
@@ -875,18 +876,24 @@ export default function ProgressionDashboard() {
                 </Flex>
                 <ul className="signal-status-list" aria-label="Exercise status counts">
                   {statusBreakdown.length > 0 ? (
-                    statusBreakdown.map((item) => (
-                      <li key={item.status}>
+                    statusBreakdown.map((item, index) => (
+                      <motion.li
+                        key={item.status}
+                        initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: reduceMotion ? 0 : 0.14, delay: reduceMotion ? 0 : index * 0.025 }}
+                      >
                         <span>{item.label}</span>
                         <span className="signal-count">{item.count}</span>
-                      </li>
+                      </motion.li>
                     ))
                   ) : (
                     <li className="signal-empty">No exercise signals yet</li>
                   )}
                 </ul>
-              </section>
-            )}
+                </motion.section>
+              )}
+            </AnimatePresence>
 
             {selectedRoutineId && (
               <Box className="restore-card">
@@ -940,7 +947,7 @@ export default function ProgressionDashboard() {
             )}
 
             {analysisLoading && (
-              <Flex align="center" gap="2" py="3">
+              <Flex align="center" gap="2" py="3" role="status" aria-live="polite">
                 <Spinner />
                 <Text color="gray" size="2">
                   Analyzing recent workouts...
@@ -958,7 +965,7 @@ export default function ProgressionDashboard() {
                   gap="3"
                 >
                   <Box>
-                    <Heading size="5">Exercise review</Heading>
+                    <Heading as="h2" size="5">Exercise review</Heading>
                     <Text color="gray" mt="1" size="1">
                       Suggested changes from your logged working sets.
                     </Text>
@@ -1060,9 +1067,15 @@ export default function ProgressionDashboard() {
                           exerciseStatusOrder[b.status],
                       )
                       .map((exercise) => (
-                      <article
+                      <motion.article
+                        aria-labelledby={`exercise-title-${exercise.exerciseTemplateId}`}
                         className={`exercise-card exercise-row exercise-status-${exercise.status}`}
+                        id={`exercise-panel-${exercise.exerciseTemplateId}`}
                         key={exercise.exerciseTemplateId}
+                        layout={!reduceMotion}
+                        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: reduceMotion ? 0 : 0.18 }}
                       >
                         <Flex
                           className="exercise-card-content"
@@ -1071,7 +1084,13 @@ export default function ProgressionDashboard() {
                         >
                           <Flex align="start" justify="between" gap="3">
                             <Box>
-                              <Heading size="3">{exercise.name}</Heading>
+                              <Heading
+                                as="h3"
+                                id={`exercise-title-${exercise.exerciseTemplateId}`}
+                                size="3"
+                              >
+                                {exercise.name}
+                              </Heading>
                               <Text color="gray" mt="1" size="1">
                                 {exercise.exposureCount} trackable exposures
                               </Text>
@@ -1183,7 +1202,7 @@ export default function ProgressionDashboard() {
                             </Button>
                           )}
                         </Flex>
-                      </article>
+                      </motion.article>
                       ))}
                   </Grid>
                 )}
@@ -1273,7 +1292,7 @@ export default function ProgressionDashboard() {
                         {change.exerciseName}
                       </Text>
                       <Badge
-                        color={statusColors[change.status]}
+                        color="gray"
                         radius="full"
                         variant="soft"
                       >

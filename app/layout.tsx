@@ -19,8 +19,9 @@ const aldone = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hevy Progression | Training insights",
-  description: "A clear view of your strength trends and next training steps.",
+  title: "Hevy Progression | Strength signal",
+  description:
+    "Review logged working sets, understand routine suggestions, and keep a recoverable path for every update.",
 };
 
 export default function RootLayout({ children }: LayoutProps) {

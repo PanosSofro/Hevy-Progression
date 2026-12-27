@@ -15,6 +15,7 @@
     "@neon/env": "^2.1.32",
     "@neondatabase/serverless": "^1.2.2",
     "@radix-ui/themes": "^3.3.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
