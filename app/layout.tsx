@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Theme } from "@radix-ui/themes";
-import { Barlow_Condensed, Geist } from "next/font/google";
 import "@radix-ui/themes/styles.css";
 import "./globals.css";
 
@@ -8,15 +8,14 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const aldone = localFont({
+  src: [
+    { path: "./fonts/Aldone-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Aldone-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-aldone",
+  display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -28,13 +27,13 @@ export default function RootLayout({ children }: LayoutProps) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${barlowCondensed.variable} h-full antialiased`}
+      className={`${aldone.variable} h-full antialiased`}
     >
       <body>
         <Theme
-          accentColor="teal"
-          appearance="light"
-          grayColor="sage"
+          accentColor="gray"
+          appearance="dark"
+          grayColor="gray"
           panelBackground="solid"
           radius="large"
         >

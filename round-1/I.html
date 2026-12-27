@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I</title>
+    <style>
+      @font-face {
+        font-family: "League Gothic";
+        src: url("fonts/LeagueGothic-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "League Gothic";
+        src: url("fonts/LeagueGothic-Italic.woff2") format("woff2");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #d9d4c6; color: #263a40; font-family: "League Gothic", sans-serif; }
+      main { padding: 7vh 7vw 10vh; }
+      header { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; }
+      header p { margin: 0; font-size: 22px; }
+      .quiet { color: #62767a; }
+      .lead { margin: 13vh 0 0; text-align: right; }
+      .lead p { margin: 0; }
+      .lead .window { color: #62767a; font-size: clamp(43px, 8vw, 102px); line-height: .9; }
+      h1 { max-width: 11ch; margin: 0 0 0 auto; font-size: clamp(78px, 15vw, 190px); font-weight: 400; letter-spacing: -.025em; line-height: .8; }
+      .body { display: flex; justify-content: space-between; align-items: flex-start; gap: 8vw; margin-top: 13vh; }
+      .body p { margin: 0; font-size: clamp(25px, 4vw, 48px); line-height: 1.23; }
+      .body p:last-child { max-width: 19ch; text-align: right; }
+      .end { display: flex; justify-content: space-between; gap: 28px; margin-top: 15vh; font-size: 20px; line-height: 1.5; }
+      .end p { margin: 0; }
+      .end p:last-child { color: #62767a; text-align: right; }
+      @media (max-width: 650px) {
+        main { padding: 34px 20px 54px; }
+        header { flex-direction: column; align-items: flex-start; }
+        .lead { margin-top: 9vh; }
+        .lead .window { font-size: clamp(40px, 12vw, 62px); }
+        h1 { margin-top: 10px; font-size: clamp(70px, 18vw, 110px); }
+        .body, .end { flex-direction: column; gap: 5vh; margin-top: 9vh; }
+        .body p:last-child, .end p:last-child { text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><p>Hevy progression</p><p class="quiet">Routine<br />Analysis window</p></header>
+      <div class="lead"><p class="window">Last 6 weeks</p><h1>Strength signal</h1></div>
+      <div class="body">
+        <p>Progressing<br />Plateau<br />Deload candidate<br />Try new weight<br />Not enough data</p>
+        <p>Current working weight<br />After update</p>
+      </div>
+      <div class="end">
+        <p>Exercise review<br />Suggested changes from your logged working sets.</p>
+        <p>How recommendations work<br />Update routine: increase load<br />Routine restore point<br />Restore saved state</p>
+      </div>
+    </main>
+  </body>
+</html>

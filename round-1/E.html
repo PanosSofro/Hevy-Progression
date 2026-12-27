@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E</title>
+    <style>
+      @font-face {
+        font-family: "Junction";
+        src: url("fonts/Junction.woff") format("woff");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Junction";
+        src: url("fonts/Junction-Bold.woff") format("woff");
+        font-weight: 700;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #16414a; color: #f0f3ef; font-family: "Junction", sans-serif; }
+      main { width: min(100% - 44px, 720px); margin: 0 auto; padding: 9vh 0 14vh; }
+      .brand { margin: 0 0 18vh; font-size: 16px; }
+      h1 { max-width: 14ch; margin: 0; font-size: clamp(42px, 6vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: 1.06; }
+      .selectors { display: flex; justify-content: space-between; gap: 36px; margin-top: 12vh; font-size: 18px; line-height: 1.7; }
+      .states { width: 15ch; margin: 15vh 0 0 auto; font-size: 24px; font-weight: 700; line-height: 1.5; }
+      .work { margin-top: 18vh; font-size: 17px; line-height: 1.7; }
+      .work p { margin: 0 0 16px; }
+      .finish { margin-top: 10vh; font-size: 19px; font-weight: 700; line-height: 1.6; }
+      .finish p { margin: 0 0 8px; }
+      @media (max-width: 600px) {
+        main { padding-top: 42px; }
+        .brand { margin-bottom: 12vh; }
+        .selectors { flex-direction: column; gap: 24px; margin-top: 8vh; }
+        .states { margin-top: 10vh; }
+        .work { margin-top: 11vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">Hevy progression</p>
+      <h1>Exercise review</h1>
+      <div class="selectors"><p>Routine</p><p>Analysis window<br />Last 6 weeks</p></div>
+      <p class="states">Strength signal<br />Progressing<br />Plateau<br />Deload candidate<br />Try new weight<br />Not enough data</p>
+      <div class="work">
+        <p>Suggested changes from your logged working sets.</p>
+        <p>Current working weight</p>
+        <p>After update</p>
+        <p>How recommendations work</p>
+      </div>
+      <div class="finish">
+        <p>Update routine: increase load</p>
+        <p>Routine restore point</p>
+        <p>Restore saved state</p>
+      </div>
+    </main>
+  </body>
+</html>

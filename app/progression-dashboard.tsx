@@ -607,9 +607,6 @@ export default function ProgressionDashboard() {
         }))
         .filter((item) => item.count > 0)
     : [];
-  const statusSummary = statusBreakdown
-    .map(({ label, count }) => `${count} ${label.toLowerCase()}`)
-    .join(", ");
   function reviewSelectedRoutineUpdates() {
     if (!visibleAnalysis) {
       return;
@@ -711,16 +708,9 @@ export default function ProgressionDashboard() {
     <Box className="app-shell app-shell-dashboard">
       <Container className="dashboard-container stage-wrapper" size="4">
         <Flex align="center" className="app-topbar" justify="between">
-          <Flex align="center" gap="2">
-            <Box aria-hidden="true" className="brand-mark">
-              H
-            </Box>
-            <Box>
-              <Text className="brand-name" as="div" size="2" weight="bold">
-                Hevy progression
-              </Text>
-            </Box>
-          </Flex>
+          <Text className="brand-name" as="div" size="2" weight="bold">
+            Hevy progression
+          </Text>
           <Flex align="center" gap="3">
             <Avatar
               alt={profile?.username ?? "Hevy profile"}
@@ -752,9 +742,11 @@ export default function ProgressionDashboard() {
         <Box asChild className="dashboard-main stage-body">
           <main>
             <Flex className="dashboard-hero" direction="column" gap="2">
-              <Heading className="hero-title" size="8">
-                {visibleAnalysis?.routine.title ?? "Training log"}
-              </Heading>
+              <Text className="hero-kicker">Routine</Text>
+              <Text className="routine-name">
+                {visibleAnalysis?.routine.title ??
+                  (routines.length > 0 ? "Choose a routine" : "Training log")}
+              </Text>
               <Text className="hero-copy" color="gray" size="3">
                 {visibleAnalysis
                   ? `${visibleAnalysis.workoutCount} workouts across the last ${visibleAnalysis.weeks} weeks.`
@@ -799,7 +791,7 @@ export default function ProgressionDashboard() {
               </Callout.Root>
             )}
 
-            <Card className="control-card routine-controls" size="2" variant="surface">
+            <Box className="routine-controls">
               <Grid
                 columns={{ initial: "1", sm: "2" }}
                 gap="3"
@@ -855,7 +847,7 @@ export default function ProgressionDashboard() {
                   </Select.Root>
                 </Flex>
               </Grid>
-            </Card>
+            </Box>
 
             {visibleAnalysis && (
               <section
@@ -880,51 +872,24 @@ export default function ProgressionDashboard() {
                         : "exercises"} in this routine
                     </Text>
                   </Box>
-                  <Text className="signal-summary" color="gray" size="2">
-                    {statusSummary || "No exercise signals yet"}
-                  </Text>
                 </Flex>
-                {statusBreakdown.length > 0 && (
-                  <>
-                    <div
-                      aria-label={statusSummary}
-                      className="signal-rail"
-                      role="img"
-                    >
-                      {statusBreakdown.map((item) => (
-                        <span
-                          className={`signal-segment signal-${item.status}`}
-                          key={item.status}
-                          style={{ flexGrow: item.count }}
-                        />
-                      ))}
-                    </div>
-                    <Flex className="signal-legend" gap="4" wrap="wrap">
-                      {statusBreakdown.map((item) => (
-                        <Flex
-                          align="center"
-                          className="signal-legend-item"
-                          gap="2"
-                          key={item.status}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`signal-dot signal-${item.status}`}
-                          />
-                          <Text size="1">{item.label}</Text>
-                          <Text className="signal-count" size="1" weight="bold">
-                            {item.count}
-                          </Text>
-                        </Flex>
-                      ))}
-                    </Flex>
-                  </>
-                )}
+                <ul className="signal-status-list" aria-label="Exercise status counts">
+                  {statusBreakdown.length > 0 ? (
+                    statusBreakdown.map((item) => (
+                      <li key={item.status}>
+                        <span>{item.label}</span>
+                        <span className="signal-count">{item.count}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="signal-empty">No exercise signals yet</li>
+                  )}
+                </ul>
               </section>
             )}
 
             {selectedRoutineId && (
-              <Card className="control-card restore-card" size="2" variant="surface">
+              <Box className="restore-card">
                 <Flex align="center" justify="between" gap="3" wrap="wrap">
                   <Box>
                     <Text size="2" weight="medium">
@@ -941,6 +906,7 @@ export default function ProgressionDashboard() {
                     </Text>
                   </Box>
                   <Button
+                    className="recovery-action"
                     color="red"
                     disabled={
                       !hasSelectedRoutineBaseline ||
@@ -962,15 +928,15 @@ export default function ProgressionDashboard() {
                     )}
                   </Button>
                 </Flex>
-              </Card>
+              </Box>
             )}
 
             {routines.length === 0 && (
-              <Card size="2" variant="surface">
+              <Box className="empty-state">
                 <Text color="gray" size="2">
                   Create a routine in Hevy, then return here to review its working sets.
                 </Text>
-              </Card>
+              </Box>
             )}
 
             {analysisLoading && (
@@ -1072,35 +1038,16 @@ export default function ProgressionDashboard() {
                         </Flex>
                       </Dialog.Content>
                     </Dialog.Root>
-                    <Button
-                      disabled={
-                        availableSelectedChangeCount === 0 ||
-                        updatingBulkPlan ||
-                        applyingExerciseId !== null ||
-                        revertingRoutine
-                      }
-                      onClick={reviewSelectedRoutineUpdates}
-                      size="2"
-                    >
-                      {updatingBulkPlan ? (
-                        <>
-                          <Spinner />
-                          Updating...
-                        </>
-                      ) : (
-                        `Update ${availableSelectedChangeCount} suggestions`
-                      )}
-                    </Button>
                   </Flex>
                 </Flex>
 
                 {visibleAnalysis.exercises.length === 0 ? (
-                  <Card size="2" variant="surface">
+                  <Box className="empty-state">
                     <Text color="gray" size="2">
                       This routine has no exercises with trackable exercise
                       templates.
                     </Text>
-                  </Card>
+                  </Box>
                 ) : (
                   <Grid
                     className="exercise-list"
@@ -1113,11 +1060,9 @@ export default function ProgressionDashboard() {
                           exerciseStatusOrder[b.status],
                       )
                       .map((exercise) => (
-                      <Card
+                      <article
                         className={`exercise-card exercise-row exercise-status-${exercise.status}`}
                         key={exercise.exerciseTemplateId}
-                        size="2"
-                        variant="surface"
                       >
                         <Flex
                           className="exercise-card-content"
@@ -1139,15 +1084,10 @@ export default function ProgressionDashboard() {
                                 </Text>
                               )}
                             </Box>
-                            <Badge
-                              color={statusColors[exercise.status]}
-                              radius="full"
-                              variant="soft"
-                            >
+                            <Text as="p" className="exercise-status-label">
                               {statusLabels[exercise.status]}
-                            </Badge>
+                            </Text>
                           </Flex>
-                          <Separator size="4" />
                           <Flex
                             align="center"
                             className="exercise-weight-comparison"
@@ -1204,6 +1144,7 @@ export default function ProgressionDashboard() {
                           {exercise.status !== "insufficient_data" &&
                             exercise.status !== "awaiting_new_weight" && (
                             <Button
+                              className="primary-action"
                               disabled={
                                 applyingExerciseId !== null ||
                                 updatingBulkPlan ||
@@ -1242,7 +1183,7 @@ export default function ProgressionDashboard() {
                             </Button>
                           )}
                         </Flex>
-                      </Card>
+                      </article>
                       ))}
                   </Grid>
                 )}
@@ -1252,6 +1193,28 @@ export default function ProgressionDashboard() {
                   Guidance is based on logged sets and workout trends, not
                   medical advice.
                 </Text>
+                <Flex className="bulk-actions" justify="start">
+                  <Button
+                    className="bulk-action"
+                    disabled={
+                      availableSelectedChangeCount === 0 ||
+                      updatingBulkPlan ||
+                      applyingExerciseId !== null ||
+                      revertingRoutine
+                    }
+                    onClick={reviewSelectedRoutineUpdates}
+                    size="2"
+                  >
+                    {updatingBulkPlan ? (
+                      <>
+                        <Spinner />
+                        Updating...
+                      </>
+                    ) : (
+                      `Update ${availableSelectedChangeCount} suggestions`
+                    )}
+                  </Button>
+                </Flex>
               </Flex>
             )}
           </main>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G</title>
+    <style>
+      @font-face {
+        font-family: "OpenMono";
+        src: url("fonts/OpenMono-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "OpenMono";
+        src: url("fonts/OpenMono-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #dce5dc; color: #273c42; font-family: "OpenMono", monospace; }
+      main { width: min(100% - 48px, 1120px); margin: 0 auto; padding: 7vh 0 12vh; }
+      .name { margin: 0 0 11vh; color: #54736c; font-size: 15px; }
+      h1 { max-width: 17ch; margin: 0; font-size: clamp(35px, 6vw, 70px); font-weight: 700; letter-spacing: -.075em; line-height: 1.04; }
+      .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4vw; }
+      .top p { margin: 0; color: #54736c; font-size: 14px; line-height: 1.8; }
+      .log { display: grid; grid-template-columns: minmax(160px, .8fr) minmax(0, 1.2fr); gap: 4vh 5vw; margin-top: 12vh; }
+      .log p { margin: 0; font-size: clamp(15px, 1.8vw, 20px); line-height: 1.6; }
+      .states { color: #9a5c43; font-weight: 700; }
+      .measure { display: flex; justify-content: space-between; gap: 3vw; margin-top: 10vh; color: #54736c; }
+      .measure p { max-width: 15ch; margin: 0; font-size: clamp(19px, 3vw, 31px); font-weight: 700; line-height: 1.25; }
+      .close { margin: 12vh 0 0 auto; max-width: 55ch; text-align: right; font-size: 15px; line-height: 1.75; }
+      .close p { margin: 0 0 10px; }
+      @media (max-width: 650px) {
+        main { padding: 36px 20px 56px; }
+        .name { margin-bottom: 8vh; }
+        .top { display: block; }
+        .top p { margin-top: 4vh; }
+        .log { grid-template-columns: 1fr; gap: 3vh; margin-top: 8vh; }
+        .measure { flex-direction: column; gap: 4vh; margin-top: 8vh; }
+        .close { margin-top: 8vh; text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="name">Hevy progression</p>
+      <div class="top">
+        <h1>Exercise review</h1>
+        <p>Routine<br />Analysis window<br />Last 6 weeks</p>
+      </div>
+      <div class="log">
+        <p>Strength signal</p>
+        <p class="states">Progressing<br />Plateau<br />Deload candidate<br />Try new weight<br />Not enough data</p>
+        <p>Current working weight</p>
+        <p>After update</p>
+      </div>
+      <div class="measure">
+        <p>Suggested changes from your logged working sets.</p>
+        <p>How recommendations work</p>
+      </div>
+      <div class="close">
+        <p>Update routine: increase load</p>
+        <p>Routine restore point</p>
+        <p>Restore saved state</p>
+      </div>
+    </main>
+  </body>
+</html>

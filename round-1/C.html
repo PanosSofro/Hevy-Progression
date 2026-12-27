@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C</title>
+    <style>
+      @font-face {
+        font-family: "Fanwood Text";
+        src: url("fonts/FanwoodText.woff") format("woff");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Fanwood Text";
+        src: url("fonts/FanwoodText-Italic.woff") format("woff");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #363445;
+        color: #efebe6;
+        font-family: "Fanwood Text", Georgia, serif;
+      }
+      main { width: min(100% - 52px, 1180px); margin: 0 auto; padding: 8vh 0 12vh; }
+      .opening { max-width: 10ch; margin: 0; font-size: clamp(56px, 10vw, 126px); line-height: .91; }
+      .brand { margin: 0 0 12vh; color: #a7cbc1; font-size: 18px; }
+      .middle { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; margin: 16vh 0 0; }
+      .middle p { margin: 0; }
+      .routine { color: #c8b7c1; font-size: 20px; line-height: 1.7; }
+      .signal { max-width: 13ch; color: #a7cbc1; font-size: clamp(27px, 4vw, 49px); line-height: 1.28; }
+      .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; margin: 16vh 0 0; }
+      .comparison p { margin: 0; font-size: clamp(30px, 5vw, 63px); line-height: 1.02; }
+      .comparison p:last-child { padding-top: 7vh; color: #c8b7c1; font-style: italic; }
+      .ending { max-width: 44ch; margin: 13vh 0 0 auto; color: #d8c897; font-size: 19px; line-height: 1.65; }
+      .ending p { margin: 0 0 16px; }
+      @media (max-width: 700px) {
+        main { width: calc(100% - 36px); padding-top: 38px; }
+        .brand { margin-bottom: 9vh; }
+        .middle, .comparison { grid-template-columns: 1fr; gap: 5vh; margin-top: 9vh; }
+        .comparison p:last-child { padding-top: 0; }
+        .ending { margin-top: 9vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">Hevy progression</p>
+      <h1 class="opening">Strength signal</h1>
+      <div class="middle">
+        <p class="routine">Routine<br />Analysis window<br />Last 6 weeks</p>
+        <p class="signal">Progressing<br />Plateau<br />Deload candidate<br />Try new weight<br />Not enough data</p>
+      </div>
+      <div class="comparison">
+        <p>Current working weight</p>
+        <p>After update</p>
+      </div>
+      <div class="ending">
+        <p>Exercise review</p>
+        <p>Suggested changes from your logged working sets.</p>
+        <p>How recommendations work</p>
+        <p>Update routine: increase load</p>
+        <p>Routine restore point<br />Restore saved state</p>
+      </div>
+    </main>
+  </body>
+</html>
