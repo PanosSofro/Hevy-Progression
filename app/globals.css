@@ -2,14 +2,14 @@
 
 :root {
   color-scheme: light;
-  --paper: #e9efed;
-  --surface: #f7f8f6;
-  --ink: #202e32;
-  --steel: #aebdbb;
+  --paper: #dce7e9;
+  --surface: #f5f7f5;
+  --ink: #19383d;
+  --steel: #8ea7aa;
   --petrol: #35636a;
-  --signal: #bd7d32;
-  --line: #c7d1ce;
-  --muted: #59696b;
+  --signal: #bc8d50;
+  --line: color-mix(in srgb, var(--steel) 58%, var(--surface));
+  --muted: color-mix(in srgb, var(--ink) 68%, var(--surface));
 }
 
 @theme inline {
@@ -36,7 +36,7 @@ body {
 }
 
 .app-shell-dashboard {
-  padding: 24px 32px 48px;
+  padding: 26px 34px 50px;
 }
 
 .dashboard-container {
@@ -47,15 +47,16 @@ body {
 
 .stage-wrapper {
   overflow: visible;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  border: 0;
+  border-radius: 30px;
   background: var(--surface);
-  box-shadow: 0 18px 48px rgb(32 46 50 / 8%);
+  box-shadow: 0 24px 70px rgb(25 56 61 / 12%);
 }
 
 .app-topbar {
   min-height: 72px;
-  padding: 0 38px;
+  padding: 0 40px;
+  border-radius: 30px 30px 0 0;
   background: var(--ink);
   color: var(--surface);
 }
@@ -65,7 +66,8 @@ body {
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgb(233 239 237 / 45%);
+  border: 1px solid rgb(233 239 237 / 35%);
+  border-radius: 12px;
   background: var(--petrol);
   color: white;
   font-family: var(--font-barlow-condensed), sans-serif;
@@ -96,11 +98,11 @@ body {
 }
 
 .app-topbar .rt-Text {
-  color: #d3ddda;
+  color: var(--paper);
 }
 
 .app-topbar .rt-Button {
-  color: #d3ddda;
+  color: var(--paper);
 }
 
 .topbar-separator {
@@ -118,15 +120,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 23px;
+  gap: 24px;
   padding: 42px 54px 56px;
 }
 
 .dashboard-hero {
   gap: 7px !important;
-  margin: 2px 0 8px;
-  padding: 0 0 20px;
-  border-bottom: 1px solid var(--line);
+  margin: 2px 0 3px;
+  padding: 0 0 5px;
 }
 
 .hero-title,
@@ -157,10 +158,10 @@ body {
 .training-signal,
 .restore-card,
 .routine-panel > .rt-Card {
-  border: 1px solid var(--line) !important;
-  border-radius: 3px !important;
+  border: 0 !important;
+  border-radius: 22px !important;
   background: var(--surface) !important;
-  box-shadow: none !important;
+  box-shadow: 0 10px 24px rgb(25 56 61 / 5%) !important;
 }
 
 .control-card {
@@ -169,8 +170,9 @@ body {
 }
 
 .routine-controls {
-  padding: 18px 20px !important;
-  border-left: 4px solid var(--petrol) !important;
+  padding: 20px 22px !important;
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--paper) 72%, var(--surface)) !important;
 }
 
 .routine-controls label,
@@ -181,14 +183,17 @@ body {
 .routine-controls .rt-SelectTrigger {
   min-height: 42px;
   border-color: var(--line);
-  border-radius: 2px;
+  border-radius: 10px;
   background: white;
   color: var(--ink);
 }
 
 .training-signal {
-  padding: 23px 24px 20px;
-  border-top: 3px solid var(--petrol) !important;
+  position: relative;
+  overflow: hidden;
+  padding: 27px 28px 23px;
+  border-radius: 24px !important;
+  background: color-mix(in srgb, var(--paper) 72%, var(--surface)) !important;
 }
 
 .signal-heading {
@@ -213,16 +218,35 @@ body {
 
 .signal-rail {
   display: flex;
-  height: 12px;
-  gap: 3px;
-  margin: 22px 0 16px;
+  align-items: stretch;
+  height: 58px;
+  gap: 4px;
+  margin: 25px 0 18px;
+  padding: 7px;
   overflow: hidden;
-  background: #dce4e1;
+  border: 1px solid rgb(25 56 61 / 13%);
+  border-radius: 32px;
+  background: linear-gradient(180deg, #c0d0d1, #a9bdc0);
+  box-shadow: inset 0 2px 5px rgb(25 56 61 / 14%), 0 2px 0 white;
 }
 
 .signal-segment {
-  min-width: 3px;
+  position: relative;
+  min-width: 10px;
   flex-basis: 0;
+  border-radius: 9px;
+  box-shadow: inset 0 2px rgb(255 255 255 / 24%), inset 0 -3px rgb(25 56 61 / 13%);
+}
+
+.signal-segment::after {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 33%);
+  content: "";
 }
 
 .signal-progressing {
@@ -266,7 +290,8 @@ body {
 
 .restore-card {
   padding: 17px 20px !important;
-  border-left: 3px solid var(--signal) !important;
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--paper) 48%, var(--surface)) !important;
 }
 
 .restore-card .rt-Text[color="gray"] {
@@ -275,7 +300,7 @@ body {
 
 .routine-panel {
   width: 100%;
-  gap: 15px !important;
+  gap: 16px !important;
   margin: 9px 0 0;
 }
 
@@ -298,25 +323,43 @@ body {
 .dashboard-toolbar .rt-Button,
 .routine-panel .rt-Button {
   min-height: 38px;
-  border-radius: 2px;
+  border-radius: 10px;
 }
 
 .exercise-list {
   display: grid !important;
   width: 100%;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0 !important;
-  border-top: 1px solid var(--line);
+  gap: 12px !important;
   background: transparent;
 }
 
 .exercise-row {
   min-width: 0;
   border: 0 !important;
-  border-bottom: 1px solid var(--line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  border-radius: 18px !important;
+  background: white !important;
+  box-shadow: 0 8px 20px rgb(25 56 61 / 5%) !important;
+}
+
+.exercise-status-progressing {
+  border-left: 5px solid var(--petrol) !important;
+}
+
+.exercise-status-plateau {
+  border-left: 5px solid var(--signal) !important;
+}
+
+.exercise-status-deload {
+  border-left: 5px solid color-mix(in srgb, var(--signal) 45%, var(--ink)) !important;
+}
+
+.exercise-status-awaiting_new_weight {
+  border-left: 5px solid #789092 !important;
+}
+
+.exercise-status-insufficient_data {
+  border-left: 5px solid var(--steel) !important;
 }
 
 .exercise-card-content {
@@ -324,7 +367,7 @@ body {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 13px 22px !important;
-  padding: 17px 8px;
+  padding: 18px 20px;
 }
 
 .exercise-card-content > :nth-child(1) {
@@ -344,9 +387,9 @@ body {
   justify-content: flex-start;
   gap: 16px !important;
   min-width: 0;
-  padding: 11px 14px;
-  border-left: 2px solid var(--steel);
-  background: #edf2f0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper) 48%, var(--surface));
 }
 
 .exercise-card-content > :nth-child(3) > .rt-Box {
@@ -382,12 +425,13 @@ body {
 
 .exercise-card-content .rt-Badge {
   border: 0;
-  border-radius: 2px;
+  border-radius: 999px;
   font-weight: 600;
 }
 
 .exercise-card-content .rt-Button {
   min-width: 170px;
+  border-radius: 10px;
   border-color: var(--petrol);
   background: var(--petrol);
   color: white;
@@ -395,7 +439,7 @@ body {
 }
 
 .exercise-card-content .rt-Button:hover {
-  background: #284f55;
+  background: color-mix(in srgb, var(--petrol) 82%, var(--ink));
 }
 
 .metric-value {
@@ -424,9 +468,9 @@ body {
 .login-card {
   position: relative;
   width: min(100%, 480px);
-  border: 1px solid var(--line) !important;
-  border-top: 4px solid var(--petrol) !important;
-  border-radius: 3px !important;
+  border: 0 !important;
+  border-top: 5px solid var(--petrol) !important;
+  border-radius: 26px !important;
   background: var(--surface) !important;
   box-shadow: 0 22px 62px rgb(32 46 50 / 10%) !important;
   text-align: center;
@@ -442,7 +486,7 @@ body {
   min-width: 190px;
   min-height: 46px;
   border: 1px solid var(--petrol);
-  border-radius: 2px;
+  border-radius: 12px;
   background: var(--petrol);
   color: white;
   font-weight: 650;
@@ -498,6 +542,7 @@ a:focus-visible {
   .app-topbar {
     min-height: 62px;
     padding-inline: 14px;
+    border-radius: 0 0 20px 20px;
   }
 
   .app-topbar > .rt-Flex:last-child {

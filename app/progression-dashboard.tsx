@@ -212,14 +212,14 @@ const statusLabels: Record<ExerciseSuggestion["status"], string> = {
 };
 
 const statusColors = {
-  progressing: "green",
+  progressing: "teal",
   plateau: "amber",
   deload: "red",
-  awaiting_new_weight: "indigo",
+  awaiting_new_weight: "gray",
   insufficient_data: "gray",
 } as const satisfies Record<
   ExerciseSuggestion["status"],
-  "green" | "amber" | "red" | "indigo" | "gray"
+  "teal" | "amber" | "red" | "gray"
 >;
 
 const exerciseStatusOrder: Record<ExerciseSuggestion["status"], number> = {
@@ -679,16 +679,13 @@ export default function ProgressionDashboard() {
             <Card className="login-card" size="4" variant="surface">
               <Flex align="center" direction="column" gap="5">
                 <Box className="brand-mark">H</Box>
-                <Badge color="grass" radius="full" variant="soft">
-                  Strength training companion
-                </Badge>
                 <Flex align="center" className="dashboard-action" direction="column" gap="2">
                   <Heading align="center" size="7">
-                    Train with a clearer picture.
+                    Know when to hold, add, or back off.
                   </Heading>
                   <Text align="center" color="gray" size="3">
-                    Connect Hevy to see your routines, spot strength trends, and
-                    plan your next training block.
+                    Connect Hevy to see what your working sets suggest for each
+                    routine.
                   </Text>
                 </Flex>
                 {error && (
@@ -763,7 +760,9 @@ export default function ProgressionDashboard() {
                   ? `${visibleAnalysis.workoutCount} workouts across the last ${visibleAnalysis.weeks} weeks.`
                   : analysisLoading
                     ? "Reading your recent sessions and working sets."
-                    : "Choose a routine and time window to review your recent working sets."}
+                    : routines.length === 0
+                      ? "Create a routine in Hevy, then return to review its working sets."
+                      : "Choose a routine and time window to review your recent working sets."}
               </Text>
             </Flex>
 
@@ -969,7 +968,7 @@ export default function ProgressionDashboard() {
             {routines.length === 0 && (
               <Card size="2" variant="surface">
                 <Text color="gray" size="2">
-                  No routines were found in your Hevy account.
+                  Create a routine in Hevy, then return here to review its working sets.
                 </Text>
               </Card>
             )}
@@ -1115,7 +1114,7 @@ export default function ProgressionDashboard() {
                       )
                       .map((exercise) => (
                       <Card
-                        className="exercise-card exercise-row"
+                        className={`exercise-card exercise-row exercise-status-${exercise.status}`}
                         key={exercise.exerciseTemplateId}
                         size="2"
                         variant="surface"
@@ -1132,7 +1131,7 @@ export default function ProgressionDashboard() {
                                 {exercise.exposureCount} trackable exposures
                               </Text>
                               {exercise.status === "awaiting_new_weight" && (
-                                <Text color="indigo" mt="1" size="1">
+                                <Text color="gray" mt="1" size="1">
                                   New weight used in{" "}
                                   {exercise.newWeightWorkoutCount ?? 0}/
                                   {exercise.requiredNewWeightWorkouts ?? 2}{" "}
@@ -1345,7 +1344,7 @@ export default function ProgressionDashboard() {
             ) : bulkPlan !== null && bulkPlan.changes.length > 0 ? (
               <AlertDialog.Action>
                 <Button
-                  color="grass"
+                  color="teal"
                   disabled={updatingBulkPlan || revertingRoutine}
                   onClick={() => void applyBulkUpdates(bulkPlan)}
                 >
@@ -1356,7 +1355,7 @@ export default function ProgressionDashboard() {
               <AlertDialog.Action>
                 <Button
                   color={
-                    pendingRoutineChange.action === "deload" ? "red" : "grass"
+                    pendingRoutineChange.action === "deload" ? "red" : "teal"
                   }
                   onClick={() =>
                     void applySuggestion(
