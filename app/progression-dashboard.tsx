@@ -702,10 +702,14 @@ export default function ProgressionDashboard() {
           <a className="skip-link" href="#dashboard-main">
             Skip to main content
           </a>
-          <Text className="brand-name" as="div" size="2" weight="bold">
-            Hevy progression
-          </Text>
-          <Flex align="center" gap="3">
+          <a className="brand-lockup" href="/" aria-label="Hevy Progression home">
+            <span aria-hidden="true" className="brand-mark">H</span>
+            <span>
+              <span className="brand-name">Hevy progression</span>
+              <span className="brand-caption">Training analysis</span>
+            </span>
+          </a>
+          <Flex align="center" className="account-area" gap="3">
             <Avatar
               alt={profile?.username ?? "Hevy profile"}
               fallback={
@@ -735,22 +739,27 @@ export default function ProgressionDashboard() {
 
         <Box asChild className="dashboard-main stage-body">
           <main id="dashboard-main">
-            <Flex className="dashboard-hero" direction="column" gap="2">
-              <Text className="hero-kicker">Routine</Text>
-              <Text className="routine-name">
-                {visibleAnalysis?.routine.title ??
-                  (routines.length > 0 ? "Choose a routine" : "Training log")}
-              </Text>
-              <Text className="hero-copy" color="gray" size="3">
-                {visibleAnalysis
-                  ? `${visibleAnalysis.workoutCount} workouts across the last ${visibleAnalysis.weeks} weeks.`
-                  : analysisLoading
-                    ? "Reading your recent sessions and working sets."
-                    : routines.length === 0
-                      ? "Create a routine in Hevy, then return to review its working sets."
-                      : "Choose a routine and time window to review your recent working sets."}
-              </Text>
-            </Flex>
+            <header className="dashboard-hero">
+              <div className="hero-copy-wrap">
+                <Text className="hero-kicker">Routine analysis</Text>
+                <Heading as="h1" className="hero-title" size="8">
+                  {visibleAnalysis?.routine.title ??
+                    (routines.length > 0 ? "Your progress" : "Your training plan")}
+                </Heading>
+                <Text className="hero-copy" color="gray" size="3">
+                  {visibleAnalysis
+                    ? `${visibleAnalysis.workoutCount} workouts across the last ${visibleAnalysis.weeks} weeks.`
+                    : analysisLoading
+                      ? "Reading your recent sessions and working sets."
+                      : routines.length === 0
+                        ? "Create a routine in Hevy, then return to review its working sets."
+                        : "Choose a routine and time window to review your recent working sets."}
+                </Text>
+              </div>
+              <div className="hero-window">
+                Last {visibleAnalysis?.weeks ?? weeks} weeks
+              </div>
+            </header>
 
             {error && (
               <Callout.Root
@@ -776,7 +785,7 @@ export default function ProgressionDashboard() {
 
             {routineActionMessage && (
               <Callout.Root
-                className="control-card"
+                className="control-card action-confirmation"
                 color="green"
                 role="status"
                 variant="soft"
@@ -863,7 +872,7 @@ export default function ProgressionDashboard() {
                   gap="3"
                 >
                   <Box>
-                    <Heading as="h1" id="training-signal-title" size="8">
+                    <Heading as="h2" id="training-signal-title" size="5">
                       Strength signal
                     </Heading>
                     <Text color="gray" mt="1" size="2">
@@ -878,12 +887,16 @@ export default function ProgressionDashboard() {
                   {statusBreakdown.length > 0 ? (
                     statusBreakdown.map((item, index) => (
                       <motion.li
+                        className={`signal-stat signal-stat-${item.status}`}
                         key={item.status}
                         initial={reduceMotion ? false : { opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: reduceMotion ? 0 : 0.14, delay: reduceMotion ? 0 : index * 0.025 }}
                       >
-                        <span>{item.label}</span>
+                        <span className="signal-stat-label">
+                          <span aria-hidden="true" className="signal-dot" />
+                          {item.label}
+                        </span>
                         <span className="signal-count">{item.count}</span>
                       </motion.li>
                     ))
@@ -1114,7 +1127,7 @@ export default function ProgressionDashboard() {
                             justify="between"
                             wrap="wrap"
                           >
-                            <Box>
+                            <Box className="weight-value-panel">
                               <Text as="div" color="gray" size="1" weight="bold">
                                 Current working weight
                               </Text>
@@ -1131,10 +1144,13 @@ export default function ProgressionDashboard() {
                                 )}
                               </Text>
                             </Box>
-                            <Text aria-hidden color="gray" size="4">
-                              →
+                            <Text
+                              aria-hidden="true"
+                              className="weight-separator"
+                            >
+                              to
                             </Text>
-                            <Box>
+                            <Box className="weight-value-panel">
                               <Text as="div" color="gray" size="1" weight="bold">
                                 After update
                               </Text>
