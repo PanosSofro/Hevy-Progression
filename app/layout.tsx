@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps) {
     >
       <body>
         <Theme
-          accentColor="indigo"
+          accentColor="grass"
           appearance="dark"
           grayColor="slate"
           panelBackground="solid"

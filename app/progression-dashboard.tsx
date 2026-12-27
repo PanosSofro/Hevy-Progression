@@ -588,6 +588,15 @@ export default function ProgressionDashboard() {
         exercise.status !== "insufficient_data" &&
         exercise.status !== "awaiting_new_weight",
     ).length ?? 0;
+  const progressingCount =
+    visibleAnalysis?.exercises.filter(
+      (exercise) => exercise.status === "progressing",
+    ).length ?? 0;
+  const attentionCount =
+    visibleAnalysis?.exercises.filter(
+      (exercise) =>
+        exercise.status === "plateau" || exercise.status === "deload",
+    ).length ?? 0;
   function reviewSelectedRoutineUpdates() {
     if (!visibleAnalysis) {
       return;
@@ -657,7 +666,7 @@ export default function ProgressionDashboard() {
             <Card className="login-card" size="4" variant="surface">
               <Flex align="center" direction="column" gap="5">
                 <Box className="brand-mark">H</Box>
-                <Badge color="indigo" radius="full" variant="soft">
+                <Badge color="grass" radius="full" variant="soft">
                   Strength training companion
                 </Badge>
                 <Flex align="center" className="dashboard-action" direction="column" gap="2">
@@ -690,13 +699,18 @@ export default function ProgressionDashboard() {
 
   return (
     <Box className="app-shell app-shell-dashboard">
-      <Container className="dashboard-container stage-wrapper" size="3">
+      <Container className="dashboard-container stage-wrapper" size="4">
         <Flex align="center" className="app-topbar" justify="between">
           <Flex align="center" gap="2">
-            <Box className="brand-mark">H</Box>
-            <Text className="brand-name" size="2" weight="bold">
-              Hevy Progression
-            </Text>
+            <Box className="brand-mark" aria-hidden="true">H</Box>
+            <Box>
+              <Text className="brand-name" as="div" size="2" weight="bold">
+                Hevy Progression
+              </Text>
+              <Text className="brand-caption" as="div" size="1">
+                TRAINING INTELLIGENCE
+              </Text>
+            </Box>
           </Flex>
           <Flex align="center" gap="3">
             <Avatar
@@ -724,20 +738,23 @@ export default function ProgressionDashboard() {
             </Button>
           </Flex>
         </Flex>
-        <Separator size="4" />
+        <Separator className="topbar-separator" size="4" />
 
         <Box asChild className="dashboard-main stage-body">
           <main>
             <Flex className="dashboard-hero" direction="column" gap="2">
-              <Text className="eyebrow" color="indigo" size="1" weight="bold">
-                YOUR TRAINING, AT A GLANCE
-              </Text>
-              <Heading className="hero-title" size="6">
-                Build strength, one session at a time.
+              <Flex align="center" gap="2">
+                <span className="hero-pulse" aria-hidden="true" />
+                <Text className="eyebrow" color="indigo" size="1" weight="bold">
+                  YOUR TRAINING, AT A GLANCE
+                </Text>
+              </Flex>
+              <Heading className="hero-title" size="8">
+                Make every session <span>count.</span>
               </Heading>
-              <Text className="hero-copy" color="gray" size="2">
-                Review your routine performance and get a measured next step
-                based on recent training.
+              <Text className="hero-copy" color="gray" size="3">
+                A clearer read on your progress, with practical next steps for
+                the work you&apos;re already doing.
               </Text>
             </Flex>
 
@@ -831,6 +848,50 @@ export default function ProgressionDashboard() {
                 </Flex>
               </Grid>
             </Card>
+
+            {visibleAnalysis && (
+              <Grid className="overview-grid" columns={{ initial: "1", sm: "3" }} gap="3">
+                <Card className="overview-card" size="3" variant="surface">
+                  <Text className="overview-label" as="div" size="1" weight="bold">
+                    WORKOUTS ANALYZED
+                  </Text>
+                  <Flex align="end" gap="2" mt="3">
+                    <Text className="overview-number" as="div" size="7" weight="bold">
+                      {visibleAnalysis.workoutCount}
+                    </Text>
+                    <Text className="overview-footnote" as="div" mb="1" size="1">
+                      in the last {visibleAnalysis.weeks} weeks
+                    </Text>
+                  </Flex>
+                </Card>
+                <Card className="overview-card" size="3" variant="surface">
+                  <Text className="overview-label" as="div" size="1" weight="bold">
+                    MOVING FORWARD
+                  </Text>
+                  <Flex align="end" gap="2" mt="3">
+                    <Text className="overview-number overview-positive" as="div" size="7" weight="bold">
+                      {progressingCount}
+                    </Text>
+                    <Text className="overview-footnote" as="div" mb="1" size="1">
+                      {progressingCount === 1 ? "exercise" : "exercises"} progressing
+                    </Text>
+                  </Flex>
+                </Card>
+                <Card className="overview-card" size="3" variant="surface">
+                  <Text className="overview-label" as="div" size="1" weight="bold">
+                    READY FOR A REVIEW
+                  </Text>
+                  <Flex align="end" gap="2" mt="3">
+                    <Text className="overview-number" as="div" size="7" weight="bold">
+                      {attentionCount}
+                    </Text>
+                    <Text className="overview-footnote" as="div" mb="1" size="1">
+                      {attentionCount === 1 ? "exercise needs" : "exercises need"} a look
+                    </Text>
+                  </Flex>
+                </Card>
+              </Grid>
+            )}
 
             {selectedRoutineId && (
               <Card className="control-card restore-card" size="2" variant="surface">
@@ -1260,7 +1321,7 @@ export default function ProgressionDashboard() {
             ) : bulkPlan !== null && bulkPlan.changes.length > 0 ? (
               <AlertDialog.Action>
                 <Button
-                  color="indigo"
+                  color="grass"
                   disabled={updatingBulkPlan || revertingRoutine}
                   onClick={() => void applyBulkUpdates(bulkPlan)}
                 >
@@ -1271,7 +1332,7 @@ export default function ProgressionDashboard() {
               <AlertDialog.Action>
                 <Button
                   color={
-                    pendingRoutineChange.action === "deload" ? "red" : "indigo"
+                    pendingRoutineChange.action === "deload" ? "red" : "grass"
                   }
                   onClick={() =>
                     void applySuggestion(
