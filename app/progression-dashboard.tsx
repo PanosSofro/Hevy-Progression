@@ -588,15 +588,28 @@ export default function ProgressionDashboard() {
         exercise.status !== "insufficient_data" &&
         exercise.status !== "awaiting_new_weight",
     ).length ?? 0;
-  const progressingCount =
-    visibleAnalysis?.exercises.filter(
-      (exercise) => exercise.status === "progressing",
-    ).length ?? 0;
-  const attentionCount =
-    visibleAnalysis?.exercises.filter(
-      (exercise) =>
-        exercise.status === "plateau" || exercise.status === "deload",
-    ).length ?? 0;
+  const statusBreakdown = visibleAnalysis
+    ? (
+        [
+          "progressing",
+          "plateau",
+          "deload",
+          "awaiting_new_weight",
+          "insufficient_data",
+        ] as const
+      )
+        .map((status) => ({
+          status,
+          label: statusLabels[status],
+          count: visibleAnalysis.exercises.filter(
+            (exercise) => exercise.status === status,
+          ).length,
+        }))
+        .filter((item) => item.count > 0)
+    : [];
+  const statusSummary = statusBreakdown
+    .map(({ label, count }) => `${count} ${label.toLowerCase()}`)
+    .join(", ");
   function reviewSelectedRoutineUpdates() {
     if (!visibleAnalysis) {
       return;
@@ -702,13 +715,12 @@ export default function ProgressionDashboard() {
       <Container className="dashboard-container stage-wrapper" size="4">
         <Flex align="center" className="app-topbar" justify="between">
           <Flex align="center" gap="2">
-            <Box className="brand-mark" aria-hidden="true">H</Box>
+            <Box aria-hidden="true" className="brand-mark">
+              H
+            </Box>
             <Box>
               <Text className="brand-name" as="div" size="2" weight="bold">
-                Hevy Progression
-              </Text>
-              <Text className="brand-caption" as="div" size="1">
-                TRAINING INTELLIGENCE
+                Hevy progression
               </Text>
             </Box>
           </Flex>
@@ -743,18 +755,15 @@ export default function ProgressionDashboard() {
         <Box asChild className="dashboard-main stage-body">
           <main>
             <Flex className="dashboard-hero" direction="column" gap="2">
-              <Flex align="center" gap="2">
-                <span className="hero-pulse" aria-hidden="true" />
-                <Text className="eyebrow" color="indigo" size="1" weight="bold">
-                  YOUR TRAINING, AT A GLANCE
-                </Text>
-              </Flex>
               <Heading className="hero-title" size="8">
-                Make every session <span>count.</span>
+                {visibleAnalysis?.routine.title ?? "Training log"}
               </Heading>
               <Text className="hero-copy" color="gray" size="3">
-                A clearer read on your progress, with practical next steps for
-                the work you&apos;re already doing.
+                {visibleAnalysis
+                  ? `${visibleAnalysis.workoutCount} workouts across the last ${visibleAnalysis.weeks} weeks.`
+                  : analysisLoading
+                    ? "Reading your recent sessions and working sets."
+                    : "Choose a routine and time window to review your recent working sets."}
               </Text>
             </Flex>
 
@@ -850,47 +859,69 @@ export default function ProgressionDashboard() {
             </Card>
 
             {visibleAnalysis && (
-              <Grid className="overview-grid" columns={{ initial: "1", sm: "3" }} gap="3">
-                <Card className="overview-card" size="3" variant="surface">
-                  <Text className="overview-label" as="div" size="1" weight="bold">
-                    WORKOUTS ANALYZED
+              <section
+                aria-labelledby="training-signal-title"
+                className="training-signal"
+              >
+                <Flex
+                  align="end"
+                  className="signal-heading"
+                  justify="between"
+                  wrap="wrap"
+                  gap="3"
+                >
+                  <Box>
+                    <Heading id="training-signal-title" size="5">
+                      Strength signal
+                    </Heading>
+                    <Text color="gray" mt="1" size="2">
+                      {visibleAnalysis.exercises.length} tracked{" "}
+                      {visibleAnalysis.exercises.length === 1
+                        ? "exercise"
+                        : "exercises"} in this routine
+                    </Text>
+                  </Box>
+                  <Text className="signal-summary" color="gray" size="2">
+                    {statusSummary || "No exercise signals yet"}
                   </Text>
-                  <Flex align="end" gap="2" mt="3">
-                    <Text className="overview-number" as="div" size="7" weight="bold">
-                      {visibleAnalysis.workoutCount}
-                    </Text>
-                    <Text className="overview-footnote" as="div" mb="1" size="1">
-                      in the last {visibleAnalysis.weeks} weeks
-                    </Text>
-                  </Flex>
-                </Card>
-                <Card className="overview-card" size="3" variant="surface">
-                  <Text className="overview-label" as="div" size="1" weight="bold">
-                    MOVING FORWARD
-                  </Text>
-                  <Flex align="end" gap="2" mt="3">
-                    <Text className="overview-number overview-positive" as="div" size="7" weight="bold">
-                      {progressingCount}
-                    </Text>
-                    <Text className="overview-footnote" as="div" mb="1" size="1">
-                      {progressingCount === 1 ? "exercise" : "exercises"} progressing
-                    </Text>
-                  </Flex>
-                </Card>
-                <Card className="overview-card" size="3" variant="surface">
-                  <Text className="overview-label" as="div" size="1" weight="bold">
-                    READY FOR A REVIEW
-                  </Text>
-                  <Flex align="end" gap="2" mt="3">
-                    <Text className="overview-number" as="div" size="7" weight="bold">
-                      {attentionCount}
-                    </Text>
-                    <Text className="overview-footnote" as="div" mb="1" size="1">
-                      {attentionCount === 1 ? "exercise needs" : "exercises need"} a look
-                    </Text>
-                  </Flex>
-                </Card>
-              </Grid>
+                </Flex>
+                {statusBreakdown.length > 0 && (
+                  <>
+                    <div
+                      aria-label={statusSummary}
+                      className="signal-rail"
+                      role="img"
+                    >
+                      {statusBreakdown.map((item) => (
+                        <span
+                          className={`signal-segment signal-${item.status}`}
+                          key={item.status}
+                          style={{ flexGrow: item.count }}
+                        />
+                      ))}
+                    </div>
+                    <Flex className="signal-legend" gap="4" wrap="wrap">
+                      {statusBreakdown.map((item) => (
+                        <Flex
+                          align="center"
+                          className="signal-legend-item"
+                          gap="2"
+                          key={item.status}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`signal-dot signal-${item.status}`}
+                          />
+                          <Text size="1">{item.label}</Text>
+                          <Text className="signal-count" size="1" weight="bold">
+                            {item.count}
+                          </Text>
+                        </Flex>
+                      ))}
+                    </Flex>
+                  </>
+                )}
+              </section>
             )}
 
             {selectedRoutineId && (
@@ -962,15 +993,9 @@ export default function ProgressionDashboard() {
                   gap="3"
                 >
                   <Box>
-                    <Text className="eyebrow" color="gray" size="1" weight="bold">
-                      ROUTINE INSIGHTS
-                    </Text>
-                    <Heading mt="1" size="5">
-                      {visibleAnalysis.routine.title}
-                    </Heading>
+                    <Heading size="5">Exercise review</Heading>
                     <Text color="gray" mt="1" size="1">
-                      {visibleAnalysis.workoutCount} workouts · Last{" "}
-                      {visibleAnalysis.weeks} weeks
+                      Suggested changes from your logged working sets.
                     </Text>
                   </Box>
                   <Flex gap="2" wrap="wrap">
@@ -1080,7 +1105,6 @@ export default function ProgressionDashboard() {
                 ) : (
                   <Grid
                     className="exercise-list"
-                    columns={{ initial: "1", sm: "2" }}
                     gap="3"
                   >
                     {[...visibleAnalysis.exercises]
@@ -1134,7 +1158,7 @@ export default function ProgressionDashboard() {
                           >
                             <Box>
                               <Text as="div" color="gray" size="1" weight="bold">
-                                CURRENT WORKING WEIGHT
+                                Current working weight
                               </Text>
                               <Text
                                 as="div"
@@ -1154,7 +1178,7 @@ export default function ProgressionDashboard() {
                             </Text>
                             <Box>
                               <Text as="div" color="gray" size="1" weight="bold">
-                                AFTER UPDATE
+                                After update
                               </Text>
                               <Text
                                 as="div"
@@ -1210,7 +1234,7 @@ export default function ProgressionDashboard() {
                                 </>
                               ) : (
                                 <>
-                                  Update routine ·{" "}
+                                  Update routine:{" "}
                                   {exercise.status === "deload"
                                     ? "deload"
                                     : "increase load"}
